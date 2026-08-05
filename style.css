@@ -1,286 +1,390 @@
-body {
-    margin: 0;
-    padding: 0;
-    background: linear-gradient(135deg, #007BFF, #00C6FF);
-    font-family: Arial, Helvetica, sans-serif;
+/* ===================================
+   RESET
+=================================== */
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-.container {
-    background: white;
-    width: 450px;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    text-align: center;
+/* ===================================
+   BODY
+=================================== */
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#007BFF,#00C6FF);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    transition:.4s;
+    overflow:hidden;
 }
 
-h1 {
-    color: #0056b3;
+/* ===================================
+   CONTAINER
+=================================== */
+
+.container{
+    width:450px;
+    background:#ffffff;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.20);
+    animation:fadeUp .8s ease;
+    transition:.35s;
+    position:relative;
+    z-index:2;
 }
 
-p {
-    color: #555;
+/* ===================================
+   HEADINGS
+=================================== */
+
+h1{
+    color:#0056b3;
+    margin-bottom:10px;
 }
 
-input {
-    width: 90%;
-    padding: 12px;
-    font-size: 16px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
+p{
+    color:#555;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+/* ===================================
+   INPUT
+=================================== */
+
+input{
+    width:90%;
+    padding:12px;
+    font-size:16px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    background:#fff;
+    color:#222;
     transition:.3s;
-    input:focus{
+}
+
+input:focus{
     outline:none;
     border:2px solid #007BFF;
     box-shadow:0 0 15px rgba(0,123,255,.35);
 }
+
+/* ===================================
+   BUTTON
+=================================== */
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#007BFF;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
 }
 
-button {
-    margin-top: 20px;
-    padding: 12px 25px;
-    background: #007BFF;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    transition:.3s;
-    button:hover{
+button:hover{
+    background:#0056b3;
     transform:translateY(-4px);
     box-shadow:0 10px 20px rgba(0,0,0,.25);
 }
+/* ===================================
+   THEME SWITCH
+=================================== */
+
+.theme-switch{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
 }
 
-button:hover {
-    background: #0056b3;
-}
-/* ===== Dark Mode Toggle ===== */
-
-.theme-switch {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
+.switch{
+    position:relative;
+    display:inline-block;
+    width:55px;
+    height:28px;
 }
 
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 55px;
-    height: 28px;
+.switch input{
+    display:none;
 }
 
-.switch input {
-    display: none;
+.slider{
+    position:absolute;
+    inset:0;
+    background:#ccc;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.35s;
 }
 
-.slider {
-    position: absolute;
-    cursor: pointer;
-    background: #ccc;
-    border-radius: 30px;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    transition: 0.4s;
+.slider::before{
+    content:"";
+    position:absolute;
+    width:22px;
+    height:22px;
+    left:3px;
+    bottom:3px;
+    background:#fff;
+    border-radius:50%;
+    transition:.35s;
 }
 
-.slider::before {
-    content: "";
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    left: 3px;
-    bottom: 3px;
-    background: white;
-    border-radius: 50%;
-    transition: 0.4s;
+.switch input:checked + .slider{
+    background:#007BFF;
 }
 
-.switch input:checked + .slider {
-    background: #007BFF;
+.switch input:checked + .slider::before{
+    transform:translateX(27px);
 }
 
-.switch input:checked + .slider::before {
-    transform: translateX(27px);
-}
-/* ===== Dark Mode ===== */
+/* ===================================
+   DARK MODE
+=================================== */
 
-body.dark-mode {
-    background: linear-gradient(135deg, #121212, #1f1f1f);
-}
-
-body.dark-mode .container {
-    background: #222;
-    color: white;
+body.dark-mode{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
 }
 
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3 {
-    color: #4da6ff;
+body.dark-mode .container{
+    background:#1f2937;
+    color:#fff;
+    box-shadow:0 15px 35px rgba(0,0,0,.45);
 }
 
-body.dark-mode p,
-body.dark-mode label {
-    color: #e0e0e0;
+body.dark-mode h1{
+    color:#60a5fa;
 }
 
-body.dark-mode input {
-    background: #333;
-    color: white;
-    border: 1px solid #666;
+body.dark-mode p{
+    color:#d1d5db;
 }
 
-body.dark-mode button {
-    background: #0d6efd;
+body.dark-mode input{
+    background:#111827;
+    color:#fff;
+    border:1px solid #374151;
 }
 
-body.dark-mode footer p {
-    color: #bbb;
-}
-/* ===========================
-   Animated Background
-=========================== */
-
-.background-animation {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: -1;
+body.dark-mode input::placeholder{
+    color:#9ca3af;
 }
 
-.background-animation span {
-    position: absolute;
-    display: block;
-    width: 180px;
-    height: 180px;
-    background: rgba(255,255,255,0.12);
-    border-radius: 50%;
-    backdrop-filter: blur(5px);
-    animation: floating 12s ease-in-out infinite;
-opacity: 0.7;
+body.dark-mode input:focus{
+    border:2px solid #60a5fa;
+    box-shadow:0 0 15px rgba(96,165,250,.35);
 }
+
+body.dark-mode button{
+    background:#2563eb;
+}
+
+body.dark-mode button:hover{
+    background:#1d4ed8;
+}
+
+/* ===================================
+   FLOATING BACKGROUND
+=================================== */
+
+.background-animation{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.background-animation span{
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(6px);
+    animation:floating 14s ease-in-out infinite;
+}
+
 .background-animation span:nth-child(1){
     top:10%;
     left:10%;
+    animation-duration:10s;
 }
 
 .background-animation span:nth-child(2){
     top:65%;
     left:15%;
+    animation-duration:14s;
 }
 
 .background-animation span:nth-child(3){
     top:20%;
     right:12%;
+    animation-duration:18s;
 }
 
 .background-animation span:nth-child(4){
     bottom:15%;
     right:18%;
+    animation-duration:12s;
 }
 
 .background-animation span:nth-child(5){
     top:40%;
     left:45%;
+    animation-duration:16s;
 }
 
 .background-animation span:nth-child(6){
     bottom:8%;
     left:55%;
+    animation-duration:20s;
 }
-/* ===========================
-   Floating Animation
-=========================== */
 
-@keyframes floating {
+@keyframes floating{
 
     0%{
-        transform: translateY(0px) rotate(0deg);
+        transform:translateY(0) rotate(0deg);
     }
 
     50%{
-        transform: translateY(-40px) rotate(180deg);
+        transform:translateY(-40px) rotate(180deg);
     }
 
     100%{
-        transform: translateY(0px) rotate(360deg);
+        transform:translateY(0) rotate(360deg);
     }
 
 }
-.background-animation span:nth-child(1){
-    animation-duration:10s;
-}
 
-.background-animation span:nth-child(2){
-    animation-duration:14s;
-}
+@keyframes fadeUp{
 
-.background-animation span:nth-child(3){
-    animation-duration:18s;
-}
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
 
-.background-animation span:nth-child(4){
-    animation-duration:12s;
-}
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 
-.background-animation span:nth-child(5){
-    animation-duration:16s;
 }
+/* ===================================
+   RESULT BOX
+=================================== */
 
-.background-animation span:nth-child(6){
-    animation-duration:20s;
-}
 .result-box{
     margin-top:30px;
     padding:20px;
     border-radius:12px;
-    background:#f7f9fc;
     border:2px solid #007BFF;
+    transition:.35s ease;
 }
 
-.result-box h2{
-    color:#0056b3;
+/* ---------- Light Mode ---------- */
+
+body:not(.dark-mode) .result-box{
+    background:#f7f9fc;
+    color:#222;
 }
+
+body:not(.dark-mode) .result-box h2{
+    color:#007BFF;
+}
+
+body:not(.dark-mode) #result{
+    color:#222;
+    text-shadow:none;
+}
+
+/* ---------- Dark Mode ---------- */
+
+body.dark-mode .result-box{
+    background:#111827;
+    color:#ffffff;
+    border-color:#3b82f6;
+}
+
+body.dark-mode .result-box h2{
+    color:#60a5fa;
+}
+
+body.dark-mode #result{
+    color:#ffffff;
+    text-shadow:0 0 10px rgba(255,255,255,.35);
+}
+
+/* ---------- Common ---------- */
 
 #result{
     font-size:22px;
     font-weight:bold;
-    color:#222;
+    transition:.35s;
 }
+
 .score{
-    font-size:38px;
+    font-size:40px;
     font-weight:bold;
     color:#007BFF;
 }
-@keyframes fadeUp{
 
-0%{
-opacity:0;
-transform:translateY(40px);
+body.dark-mode .score{
+    color:#60a5fa;
 }
 
-100%{
-opacity:1;
-transform:translateY(0);
-}
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width:520px){
+
+    .container{
+        width:92%;
+        padding:22px;
+    }
+
+    h1{
+        font-size:26px;
+    }
+
+    input{
+        width:100%;
+    }
+
+    button{
+        width:100%;
+    }
 
 }
 
-.container{
+/* ===================================
+   SCROLLBAR
+=================================== */
 
-animation:fadeUp .8s ease;
+::-webkit-scrollbar{
+    width:8px;
+}
 
+::-webkit-scrollbar-thumb{
+    background:#007BFF;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#e5e7eb;
+}
+
+body.dark-mode::-webkit-scrollbar-track{
+    background:#111827;
 }
